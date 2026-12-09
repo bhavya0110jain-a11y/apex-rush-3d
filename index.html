@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Apex Rush 3D</title>
+<title>Dread Rush</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,16 +13,18 @@
 
 <div id="nogl" class="center-msg" style="display:none">This browser can't run WebGL, which the game needs. Try Safari or Chrome.</div>
 
-<div id="loading" class="screen"><div class="logo">APEX<span>RUSH</span></div><div class="sub">Building the track...</div></div>
+<div id="loading" class="screen"><div class="logo">DREAD<span>RUSH</span></div><div class="sub">Building the track...</div></div>
 
 <!-- MENU -->
 <div id="menu" class="screen hidden">
   <div class="panel">
-    <div class="logo">APEX<span>RUSH</span></div>
-    <div class="sub">3D multiplayer racing, right in your browser</div>
+    <div class="logo">DREAD<span>RUSH</span></div>
+    <div class="sub">Race the damned. Together.</div>
+    <div class="mature">MATURE CONTENT: horror themes, blood, jump scares. Not suitable for children.</div>
     <label class="field">Driver name<input id="name" maxlength="12" autocomplete="off" placeholder="Your name"></label>
     <div class="field">Car colour<div id="swatches" class="swatches"></div></div>
-    <button id="btnSolo" class="btn primary">Race vs AI</button>
+    <label class="scares"><input type="checkbox" id="chkScares" checked> Scares (jump scares and apparitions)</label>
+    <button id="btnSolo" class="btn primary">Race the damned (vs AI)</button>
     <button id="btnHost" class="btn">Host a multiplayer race</button>
     <div class="joinrow">
       <input id="joinCode" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE">
@@ -70,10 +72,11 @@
     <button id="btnCam" class="iconbtn" title="Camera">CAM</button>
     <button id="btnReset" class="iconbtn" title="Reset car">RESET</button>
     <button id="btnMute" class="iconbtn" title="Sound">SND</button>
+    <button id="btnTilt" class="iconbtn hidden" title="Tilt steering">TILT</button>
     <button id="btnPause" class="iconbtn" title="Menu">MENU</button>
   </div>
   <div id="touch" class="hidden">
-    <div class="tgroup left"><button id="tLeft" class="tbtn">&#9664;</button><button id="tRight" class="tbtn">&#9654;</button></div>
+    <div id="wheel"><div id="wheelRim"><i></i><i></i><i></i><b></b></div></div>
     <div class="tgroup right"><button id="tBrake" class="tbtn brake">BRAKE</button><button id="tGas" class="tbtn gas">GAS</button></div>
   </div>
 </div>
@@ -89,7 +92,8 @@
   </div>
 </div>
 
-<div id="rotate" class="hidden">Tip: turn your phone sideways for the best view</div>
+<div id="scareFx"></div>
+<div id="rotate"><div class="ph"></div><div>Rotate your phone</div><small>Dread Rush is played in landscape</small></div>
 
 <script src="peerjs.min.js"></script>
 <script>
