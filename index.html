@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Apex Rush 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="nogl" class="center-msg" style="display:none">This browser can't run WebGL, which the game needs. Try Safari or Chrome.</div>
+
+<div id="loading" class="screen"><div class="logo">APEX<span>RUSH</span></div><div class="sub">Building the track...</div></div>
+
+<!-- MENU -->
+<div id="menu" class="screen hidden">
+  <div class="panel">
+    <div class="logo">APEX<span>RUSH</span></div>
+    <div class="sub">3D multiplayer racing, right in your browser</div>
+    <label class="field">Driver name<input id="name" maxlength="12" autocomplete="off" placeholder="Your name"></label>
+    <div class="field">Car colour<div id="swatches" class="swatches"></div></div>
+    <button id="btnSolo" class="btn primary">Race vs AI</button>
+    <button id="btnHost" class="btn">Host a multiplayer race</button>
+    <div class="joinrow">
+      <input id="joinCode" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE">
+      <button id="btnJoin" class="btn">Join</button>
+    </div>
+    <div id="menuMsg" class="msg"></div>
+    <div class="hint" id="menuHint"></div>
+  </div>
+</div>
+
+<!-- LOBBY -->
+<div id="lobby" class="screen hidden">
+  <div class="panel">
+    <div class="sub">Room code</div>
+    <div id="roomCode" class="code">----</div>
+    <div id="hostOnly">
+      <div class="linkrow"><input id="shareLink" readonly><button id="btnCopy" class="btn small">Copy</button></div>
+      <button id="btnShare" class="btn small">Share link</button>
+      <div class="hint">Send the link to up to 3 friends. They tap it, pick a name, and join.</div>
+    </div>
+    <div id="playersList" class="players"></div>
+    <div id="hostCtl">
+      <div class="lapsrow">Laps
+        <button class="lapbtn" data-laps="2">2</button><button class="lapbtn sel" data-laps="3">3</button><button class="lapbtn" data-laps="5">5</button>
+      </div>
+      <button id="btnStart" class="btn primary">Start race</button>
+    </div>
+    <div id="clientWait" class="sub hidden">Waiting for the host to start...</div>
+    <button id="btnLeave" class="btn ghost">Leave</button>
+    <div id="lobbyMsg" class="msg"></div>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="posBox"><div id="posNum">1</div><div id="posTot">/4</div></div>
+  <div id="board"></div>
+  <div id="lapBox"><div class="lbl">LAP</div><div id="lapNum">1/3</div><div class="lbl">TIME</div><div id="timeNum">0:00.0</div><div class="lbl">BEST</div><div id="bestNum">--</div></div>
+  <canvas id="mini" width="320" height="320"></canvas>
+  <div id="speedBox"><div id="speedNum">0</div><div class="lbl">KM/H</div><div id="gearNum">N</div></div>
+  <div id="countdown"></div>
+  <div id="wrongway" class="hidden">WRONG WAY</div>
+  <div id="toast"></div>
+  <div id="topBtns">
+    <button id="btnCam" class="iconbtn" title="Camera">CAM</button>
+    <button id="btnReset" class="iconbtn" title="Reset car">RESET</button>
+    <button id="btnMute" class="iconbtn" title="Sound">SND</button>
+    <button id="btnPause" class="iconbtn" title="Menu">MENU</button>
+  </div>
+  <div id="touch" class="hidden">
+    <div class="tgroup left"><button id="tLeft" class="tbtn">&#9664;</button><button id="tRight" class="tbtn">&#9654;</button></div>
+    <div class="tgroup right"><button id="tBrake" class="tbtn brake">BRAKE</button><button id="tGas" class="tbtn gas">GAS</button></div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="screen hidden">
+  <div class="panel">
+    <div class="logo small">RESULTS</div>
+    <div id="resList" class="players"></div>
+    <div id="resNote" class="sub"></div>
+    <button id="btnAgain" class="btn primary">Race again</button>
+    <button id="btnMenu" class="btn ghost">Main menu</button>
+  </div>
+</div>
+
+<div id="rotate" class="hidden">Tip: turn your phone sideways for the best view</div>
+
+<script src="peerjs.min.js"></script>
+<script>
+(async()=>{try{let t='';for(const p of['three1.txt','three2.txt','three3.txt']){t+=await (await fetch(p)).text();}
+const s=document.createElement('script');s.textContent=t;document.head.appendChild(s);
+const g=document.createElement('script');g.src='game.js';document.body.appendChild(g);}catch(e){document.body.insertAdjacentHTML('beforeend','<p style="color:#fff;position:fixed;top:10px;left:10px;z-index:99">Failed to load: '+e+'</p>');}})();
+</script>
+</body>
+</html>
