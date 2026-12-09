@@ -93,7 +93,7 @@
 
 <script src="peerjs.min.js"></script>
 <script>
-(async()=>{try{let t='';for(const p of['three1.txt','three2.txt','three3.txt']){t+=await (await fetch(p)).text();}
+(async()=>{try{let t='';for(const p of['three1.txt','three2.txt','three3.txt']){t+=(await (await fetch(p)).text()).replace(/\n$/,'');}
 const s=document.createElement('script');s.textContent=t;document.head.appendChild(s);
 const g=document.createElement('script');g.src='game.js';document.body.appendChild(g);}catch(e){document.body.insertAdjacentHTML('beforeend','<p style="color:#fff;position:fixed;top:10px;left:10px;z-index:99">Failed to load: '+e+'</p>');}})();
 </script>
