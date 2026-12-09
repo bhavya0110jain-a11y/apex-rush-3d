@@ -21,9 +21,28 @@ const BOT_NAMES = ['Vega', 'Kimura', 'Rossi', 'Novak'];
 // ---------- renderer ----------
 const canvas = $('c');
 let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: !isTouch, powerPreference: 'high-performance' });
-} catch (e) { $('nogl').style.display = 'flex'; $('loading').classList.add('hidden'); return; }
+window.__glerr = [];
+{
+  const tries = [
+    { antialias: !isTouch, powerPreference: 'high-performance' },
+    { antialias: false },
+    { antialias: false, precision: 'mediump', powerPreference: 'default', failIfMajorPerformanceCaveat: false },
+    { antialias: false, precision: 'lowp', alpha: false, stencil: false, depth: true }
+  ];
+  for (const o of tries) {
+    try {
+      const c = (renderer === undefined && tries.indexOf(o) === 0) ? canvas : canvas.cloneNode(false);
+      renderer = new THREE.WebGLRenderer(Object.assign({ canvas: c }, o));
+      if (c !== canvas) { canvas.replaceWith(c); c.id = 'c'; }
+      break;
+    } catch (e) { window.__glerr.push(String(e && e.message || e)); renderer = undefined; }
+  }
+  if (!renderer) {
+    const n = $('nogl'); n.style.display = 'flex';
+    n.insertAdjacentHTML('beforeend', '<small style="display:block;margin-top:12px;opacity:.6">' + window.__glerr.join(' | ').slice(0, 300) + '</small>');
+    $('loading').classList.add('hidden'); return;
+  }
+}
 let pixelRatio = Math.min(window.devicePixelRatio || 1, isTouch ? 2 : 2);
 renderer.setPixelRatio(pixelRatio);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
